@@ -24,6 +24,30 @@
           "value": "本题问增加第九行后是否必须使用第四种颜色。若答案为是，结合原文的上界即可得出 $f(9)=4$。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement permits unused colors, includes every orientation and side length inside the patch, and excludes degenerate triangles through p ≠ q, p ≠ r, and q ≠ r.",
+        "correspondence": {
+          "conclusion": "The existential witnesses are pairwise distinct, have equal colors, and satisfy two distance equalities that imply all three pairwise distances are equal.",
+          "correspondence": "The source’s forbidden monochromatic equilateral triangle is exactly the negation of the target’s existential witness for a fixed coloring, with all orientations represented by Euclidean distance.",
+          "definitions": "The frozen target uses points p in ℕ×ℕ with p.1+p.2≤8 and embeds them as (i+j/2, sqrt(3)j/2), matching the nine-row unit triangular patch.",
+          "hypotheses": "The quantifier ranges over every function from the point subtype to Fin 3, and no surjectivity or use of all three colors is imposed, so unused colors remain allowed.",
+          "reviewer": "site-review-pKkK5u2WH4fg-eXYVbui_0SLKUjfzCqyEk2Ih9oWTe0",
+          "scope": "The review covers the published English and Chinese requests, frozen README and Target, fixed upstream result, and the listed same-paper independent questions.",
+          "source_statement": "The paper asks whether T9 has no proper 3-coloring. The target states the equivalent universal implication that every color function has a monochromatic equilateral triple."
+        },
+        "dependencies": "The solution imports Target and the fixed TrureTuring module at revision b253d330cf4d798996da941c53ba792e34f46e40, then applies TriangularLatticeThreeColoring.result to the same color function.",
+        "domains": "The source lattice and Lean subtype both use nonnegative integer coordinates with coordinate sum at most eight, while colors are exactly Fin 3 and geometric points are interpreted in EuclideanSpace ℝ (Fin 2).",
+        "evidence": {
+          "audit_sha256": "c71b8dfcd7900cc3e8df8810befa6234420e29e7c3d597984531c1b54b9f412c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f2d0fdde4cc4677e435a763b92b356f0a15fa7b5936db1643f12f541a58c182"
+        },
+        "nonvacuity": "The universal color function has a nonempty finite domain of 45 lattice points, and the result requires concrete witnesses, so the conclusion cannot be discharged by an empty-domain or vacuous-coloring convention.",
+        "preparer": "site-publication-a8a0b0233f3b7c642efef6c87ed3295ea4200a05",
+        "reviewer": "site-review-pKkK5u2WH4fg-eXYVbui_0SLKUjfzCqyEk2Ih9oWTe0",
+        "source_sha256": "5064f7396a1b9718e643055f2e1d2f48f10346619075758e9a9e1362afc630fa",
+        "target_digest": "24b2c2b021d9d0041237209337d90a381b8512b1cc2fc6897ae3da34748496f0"
+      },
       "source": {
         "authors": [
           "Gaston A. Brouwer",
@@ -37,7 +61,7 @@
         "revision": "a8a0b0233f3b7c642efef6c87ed3295ea4200a05",
         "sha256": "5064f7396a1b9718e643055f2e1d2f48f10346619075758e9a9e1362afc630fa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "24b2c2b021d9d0041237209337d90a381b8512b1cc2fc6897ae3da34748496f0"
     }
   }
