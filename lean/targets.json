@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001007-99E7-TriangularLatticeNineRowThreeColoring",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every coloring of the nine-row triangular lattice $T_9$ with a palette of three colors contain three distinct points of the same color that are the vertices of an equilateral triangle?",
+          "title": "Nine-row triangular lattice three-coloring (Brouwer–Joe–Noble–Noble, Question 2)",
+          "value": "The question asks whether a ninth row forces a fourth color. An affirmative answer, together with the upper bound in the paper, gives $f(9)=4$."
+        },
+        "zh": {
+          "statement": "用三种可用颜色给九行三角格 $T_9$ 任意着色，是否总有三个互不相同的同色格点构成等边三角形？",
+          "title": "九行三角格的三着色（Brouwer、Joe、Noble 与 Noble 问题 2）",
+          "value": "本题问增加第九行后是否必须使用第四种颜色。若答案为是，结合原文的上界即可得出 $f(9)=4$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gaston A. Brouwer",
+          "Jonathan Joe",
+          "Abby A. Noble",
+          "Matt Noble"
+        ],
+        "locator": "§2, Question 2, printed and PDF p. 4, immediately after Figure 3.",
+        "path": "README.md",
+        "prior_credit": "The authors gave a proper three-coloring of $T_8$ and reported the upper bound $f(9)\\le 4$. Their search found no proper three-coloring of $T_9$, and they posed the nonexistence claim as Question 2. The fixed TrureTuring declaration proves the full claim.",
+        "revision": "a8a0b0233f3b7c642efef6c87ed3295ea4200a05",
+        "sha256": "5064f7396a1b9718e643055f2e1d2f48f10346619075758e9a9e1362afc630fa"
+      },
+      "state": "preparing",
+      "target_digest": "24b2c2b021d9d0041237209337d90a381b8512b1cc2fc6897ae3da34748496f0"
+    }
+  }
 }
