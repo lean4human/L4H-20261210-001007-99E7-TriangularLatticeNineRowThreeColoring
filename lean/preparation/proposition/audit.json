@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Pairwise inequalities exclude repeated vertices. The coordinate bound p.1+p.2≤8 includes the complete nine-row patch and no outside points.",
+      "clause": "question-2",
+      "conclusion": "The target concludes that three distinct points of one color have equal pairwise distances, which is precisely a monochromatic equilateral triangle.",
+      "definitions": "The source’s T9 and proper-coloring terminology are represented by the frozen point subtype, the Euclidean embedding, and the proposition named wishpool_target_prop.",
+      "dependencies": "The proof invokes the fixed result theorem at the supplied TrureTuring revision and its matching Point and embed definitions.",
+      "hypotheses": "No extra hypothesis is added. Every map to Fin 3 is admitted, including maps that do not use every available color.",
+      "nonvacuity": "There are 45 points in the finite patch, and the fixed theorem supplies witnesses for every coloring, so the universal statement has substantive instances.",
+      "quantifiers": "The source asks whether the fixed nine-row patch has no proper three-coloring. The target expands this into a universal quantifier over every color function and an existential witness for each such function.",
+      "scope_and_credit": "The paper remains the source of Question 2 and its open status in 2024. The later Lean declaration is credited as a prior solution, not as the original proposal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coordinates on every boundary row remain included when the sum equals eight. Distinctness prevents degenerate triples even when distances could otherwise coincide.",
+      "clause": "patch-and-embedding",
+      "conclusion": "The geometric conclusion is expressed by two equal-distance equations together with three pairwise inequalities, yielding an equilateral triangle.",
+      "definitions": "The coordinate subtype and embedding reproduce (i+j/2, sqrt(3)j/2) in the Euclidean plane, with the same unit triangular-lattice basis.",
+      "dependencies": "The embedding’s distance is the same Euclidean metric used by the fixed upstream theorem and by the frozen target.",
+      "hypotheses": "The only domain restriction is nonnegative lattice coordinates with i+j≤8. The target introduces no positivity, ordering, or surjectivity condition beyond this.",
+      "nonvacuity": "The subtype has the expected finite triangular patch, including corner and boundary points, so the point quantification is nonempty and concrete.",
+      "quantifiers": "The source definition applies to all points of Tn. The Lean subtype quantifies exactly over all natural coordinate pairs whose sum is at most eight.",
+      "scope_and_credit": "This clause verifies definitions against the source’s Figure 1 discussion and §1 text. Attribution of the definition follows the four paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All side lengths realized by triples in the finite patch are allowed, and the three inequality conjuncts rule out zero-length sides.",
+      "clause": "all-orientations",
+      "conclusion": "Equality of pq and pr distances plus equality of pq and qr distances gives all three equal sides for the three distinct witnesses.",
+      "definitions": "The target encodes geometry through Euclidean distances after the sixty-degree lattice embedding, so rotated lattice triangles are included.",
+      "dependencies": "The correspondence relies on the frozen Euclidean embed definition and the standard dist metric, exactly as used by the upstream declaration.",
+      "hypotheses": "The coloring is unrestricted apart from its codomain Fin 3. No hidden proper-coloring hypothesis is assumed before the universal quantifier.",
+      "nonvacuity": "The source counts all equilateral configurations in the patch, and the fixed theorem addresses the resulting finite collection rather than a restricted orientation subset.",
+      "quantifiers": "The source explicitly forbids all equilateral triangles rather than only horizontal-bottom cases. The target does not restrict orientation or side length.",
+      "scope_and_credit": "The all-orientations clarification is a source condition from the paper. The Lean theorem is used only for the later formal proof credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The result covers every point triple in the patch and excludes degenerate repetitions. No orientation or length case is omitted.",
+      "clause": "quantified-conclusion",
+      "conclusion": "The Lean result has the same existential witnesses and conjunctions as wishpool_target_prop, so Solution.lean can apply it directly without changing direction.",
+      "definitions": "Same color is represented by color p = color q and color p = color r. Equilateral is represented by the two independent distance equalities and distinctness.",
+      "dependencies": "Solution.lean imports Target and D5.S0.FiniteGeometry.TriangularLatticeThreeColoring, then returns the fixed result for the introduced color function.",
+      "hypotheses": "The only assumption is an arbitrary color function from the nine-row point subtype to Fin 3. The theorem does not require all colors to occur.",
+      "nonvacuity": "The fixed declaration proves a concrete finite obstruction, so it resolves the reported computational gap rather than changing the proposition to a weaker existential claim.",
+      "quantifiers": "The source’s “no proper 3-coloring” is equivalent to every three-color assignment containing a forbidden monochromatic triple. The target uses exactly that universal-existential order.",
+      "scope_and_credit": "The paper authors receive origin credit for Question 2. The TrureTuring contributors receive prior-solution credit for the proved declaration at the fixed commit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f2d0fdde4cc4677e435a763b92b356f0a15fa7b5936db1643f12f541a58c182",
+  "repository": "lean4human/L4H-20261210-001007-99E7-TriangularLatticeNineRowThreeColoring",
+  "reviewer_operation": "site-review-pKkK5u2WH4fg-eXYVbui_0SLKUjfzCqyEk2Ih9oWTe0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review read the paper’s abstract and introduction definitions, the full Question 1 and proper-coloring wording, the all-orientations clarification, the Section 2 search statement and Question 2, and the frozen README and Lean target. These passages cover the domain, coloring quantifier, forbidden configuration, direction, and the independent same-paper questions listed in the handoff.",
+  "source_digest": "5064f7396a1b9718e643055f2e1d2f48f10346619075758e9a9e1362afc630fa",
+  "target_id": "proposition"
+}
