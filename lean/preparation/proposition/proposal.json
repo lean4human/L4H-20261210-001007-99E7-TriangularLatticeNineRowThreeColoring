@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "## Original statement\n\nDoes every coloring of the nine-row triangular lattice $T_9$ with a palette of three colors contain three distinct points of the same color that are the vertices of an equilateral triangle?",
+      "id": "question-2",
+      "lean_fragment": "def wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the unit lattice in the Euclidean plane, with\n\n$$T_9=\\left\\{\\left(i+\\frac{j}{2},\\frac{\\sqrt{3}\\,j}{2}\\right)\\ \\middle|\\ i,j\\in\\mathbb{Z}_{\\ge 0},\\ i+j\\le 8\\right\\}.$$",
+      "id": "patch-and-embedding",
+      "lean_fragment": "abbrev TriangularLatticeNineRow.Point := {p : ℕ × ℕ // p.1 + p.2 ≤ 8}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equilateral triangles of every orientation and side length within the patch are included.",
+      "id": "all-orientations",
+      "lean_fragment": "noncomputable def TriangularLatticeNineRow.embed",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every coloring of the nine-row triangular lattice $T_9$ with a palette of three colors contain three distinct points of the same color that are the vertices of an equilateral triangle?",
+      "id": "quantified-conclusion",
+      "lean_fragment": "∀ color : TriangularLatticeNineRow.Point → Fin 3,\n    ∃ p q r : TriangularLatticeNineRow.Point,\n      p ≠ q ∧ p ≠ r ∧ q ≠ r ∧\n      color p = color q ∧ color p = color r ∧\n      dist (TriangularLatticeNineRow.embed p) (TriangularLatticeNineRow.embed q) =\n        dist (TriangularLatticeNineRow.embed p) (TriangularLatticeNineRow.embed r) ∧\n      dist (TriangularLatticeNineRow.embed p) (TriangularLatticeNineRow.embed q) =\n        dist (TriangularLatticeNineRow.embed q) (TriangularLatticeNineRow.embed r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a8a0b0233f3b7c642efef6c87ed3295ea4200a05",
+  "reading": {
+    "en": {
+      "contribution": "The registered target fixes the nine-row patch, the palette Fin 3, and the existential three-point equal-distance conclusion. The statement preserves all orientations and side lengths represented by the Euclidean embedding.",
+      "credit": "The open question is attributed to Gaston A. Brouwer, Jonathan Joe, Abby A. Noble, and Matt Noble in Problems on the Triangular Lattice, arXiv:2405.12321v1, §2 Question 2, page 4.",
+      "motivation": "Question 2 tests the first patch beyond the paper’s proper three-coloring of T_8. The paper reports a failed search for T_9 and asks whether every three-coloring contains a monochromatic equilateral triangle.",
+      "statement": "Does every coloring of the nine-row triangular lattice $T_9$ with a palette of three colors contain three distinct points of the same color that are the vertices of an equilateral triangle?",
+      "title": "Nine-row triangular lattice three-coloring (Brouwer–Joe–Noble–Noble, Question 2)"
+    },
+    "zh": {
+      "contribution": "登记命题固定九行三角格、Fin 3 色集和三个等距点的存在性结论。欧氏嵌入保留区域内任意方向及任意边长的等边三角形。",
+      "credit": "开放问题归于 Gaston A. Brouwer、Jonathan Joe、Abby A. Noble 与 Matt Noble，出处是 Problems on the Triangular Lattice，arXiv:2405.12321v1，第 2 节问题 2，第 4 页。",
+      "motivation": "问题 2 研究论文中九行之前的首个情形。论文给出 T_8 的适当三着色，并说明搜索没有找到 T_9 的三着色，随后提出是否必有单色等边三角形。",
+      "statement": "用三种可用颜色给九行三角格 $T_9$ 任意着色，是否总有三个互不相同的同色格点构成等边三角形？",
+      "title": "九行三角格的三着色（Brouwer、Joe、Noble 与 Noble 问题 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001007-99E7-TriangularLatticeNineRowThreeColoring",
+  "review_scope": {
+    "boundary_cases": "The statement permits unused colors, includes every orientation and side length inside the patch, and excludes degenerate triangles through p ≠ q, p ≠ r, and q ≠ r.",
+    "correspondence": {
+      "conclusion": "The existential witnesses are pairwise distinct, have equal colors, and satisfy two distance equalities that imply all three pairwise distances are equal.",
+      "correspondence": "The source’s forbidden monochromatic equilateral triangle is exactly the negation of the target’s existential witness for a fixed coloring, with all orientations represented by Euclidean distance.",
+      "definitions": "The frozen target uses points p in ℕ×ℕ with p.1+p.2≤8 and embeds them as (i+j/2, sqrt(3)j/2), matching the nine-row unit triangular patch.",
+      "hypotheses": "The quantifier ranges over every function from the point subtype to Fin 3, and no surjectivity or use of all three colors is imposed, so unused colors remain allowed.",
+      "reviewer": "site-review-pKkK5u2WH4fg-eXYVbui_0SLKUjfzCqyEk2Ih9oWTe0",
+      "scope": "The review covers the published English and Chinese requests, frozen README and Target, fixed upstream result, and the listed same-paper independent questions.",
+      "source_statement": "The paper asks whether T9 has no proper 3-coloring. The target states the equivalent universal implication that every color function has a monochromatic equilateral triple."
+    },
+    "dependencies": "The solution imports Target and the fixed TrureTuring module at revision b253d330cf4d798996da941c53ba792e34f46e40, then applies TriangularLatticeThreeColoring.result to the same color function.",
+    "domains": "The source lattice and Lean subtype both use nonnegative integer coordinates with coordinate sum at most eight, while colors are exactly Fin 3 and geometric points are interpreted in EuclideanSpace ℝ (Fin 2).",
+    "nonvacuity": "The universal color function has a nonempty finite domain of 45 lattice points, and the result requires concrete witnesses, so the conclusion cannot be discharged by an empty-domain or vacuous-coloring convention.",
+    "preparer": "site-publication-a8a0b0233f3b7c642efef6c87ed3295ea4200a05",
+    "reviewer": "site-review-pKkK5u2WH4fg-eXYVbui_0SLKUjfzCqyEk2Ih9oWTe0",
+    "source_sha256": "5064f7396a1b9718e643055f2e1d2f48f10346619075758e9a9e1362afc630fa",
+    "target_digest": "24b2c2b021d9d0041237209337d90a381b8512b1cc2fc6897ae3da34748496f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gaston A. Brouwer",
+      "Jonathan Joe",
+      "Abby A. Noble",
+      "Matt Noble"
+    ],
+    "locator": "§2, Question 2, printed and PDF p. 4, immediately after Figure 3.",
+    "path": "README.md",
+    "prior_credit": "The authors gave a proper three-coloring of $T_8$ and reported the upper bound $f(9)\\le 4$. Their search found no proper three-coloring of $T_9$, and they posed the nonexistence claim as Question 2. The fixed TrureTuring declaration proves the full claim.",
+    "revision": "a8a0b0233f3b7c642efef6c87ed3295ea4200a05",
+    "sha256": "5064f7396a1b9718e643055f2e1d2f48f10346619075758e9a9e1362afc630fa"
+  },
+  "source_digest": "5064f7396a1b9718e643055f2e1d2f48f10346619075758e9a9e1362afc630fa",
+  "sources": {
+    "README.md": {
+      "sha256": "5064f7396a1b9718e643055f2e1d2f48f10346619075758e9a9e1362afc630fa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Lattice coordinates for the nine-row triangular patch. -/\nabbrev TriangularLatticeNineRow.Point := {p : ℕ × ℕ // p.1 + p.2 ≤ 8}\n\n/-- Place the patch in the Euclidean plane using a unit basis at sixty degrees. -/\nnoncomputable def TriangularLatticeNineRow.embed (p : TriangularLatticeNineRow.Point) :\n    EuclideanSpace ℝ (Fin 2) :=\n  WithLp.toLp 2 ![(p.val.1 : ℝ) + (p.val.2 : ℝ) / 2,\n    Real.sqrt 3 * (p.val.2 : ℝ) / 2]\n\n/-- Every assignment of three available colors yields a monochromatic equilateral triangle. -/\ndef wishpool_target_prop : Prop :=\n  ∀ color : TriangularLatticeNineRow.Point → Fin 3,\n    ∃ p q r : TriangularLatticeNineRow.Point,\n      p ≠ q ∧ p ≠ r ∧ q ≠ r ∧\n      color p = color q ∧ color p = color r ∧\n      dist (TriangularLatticeNineRow.embed p) (TriangularLatticeNineRow.embed q) =\n        dist (TriangularLatticeNineRow.embed p) (TriangularLatticeNineRow.embed r) ∧\n      dist (TriangularLatticeNineRow.embed p) (TriangularLatticeNineRow.embed q) =\n        dist (TriangularLatticeNineRow.embed q) (TriangularLatticeNineRow.embed r)\n",
+    "state": "preparing",
+    "target_digest": "24b2c2b021d9d0041237209337d90a381b8512b1cc2fc6897ae3da34748496f0"
+  },
+  "target_id": "proposition"
+}
